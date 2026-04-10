@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flexbox vs Grid | Belajar Grid</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: sans-serif;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: #1e293b;
+            background: #f8fafc;
+            padding: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 { font-size: 1.2rem; font-weight: 700; color: #0f172a; margin-bottom: 0.25rem; }
+        h2 { font-size: 0.95rem; font-weight: 600; color: #0f172a; margin: 2rem 0 0.5rem; }
+        p  { color: #64748b; font-size: 0.875rem; margin-bottom: 0.75rem; }
+        code { background: #f1f5f9; color: #3b82f6; padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.8em; }
+
+        .demo { background: white; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.25rem; margin-bottom: 1.5rem; }
+
+        /* ===== Demo 1: Flexbox — satu dimensi ===== */
+        .flex-demo {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .flex-item {
+            background: #dbeafe;
+            border: 1px solid #93c5fd;
+            border-radius: 6px;
+            padding: 0.5rem 1rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #1d4ed8;
+        }
+
+        .flex-item.panjang { padding: 0.5rem 2.5rem; }
+        .flex-item.xl { padding: 0.5rem 4rem; }
+
+        /* ===== Demo 2: Grid — dua dimensi, kolom sejajar ===== */
+        .grid-demo {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+        }
+
+        .grid-item {
+            background: #dcfce7;
+            border: 1px solid #86efac;
+            border-radius: 6px;
+            padding: 0.6rem 0.75rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #15803d;
+            text-align: center;
+        }
+
+        /* ===== Demo 3: Kombinasi Grid + Flexbox ===== */
+        .layout-demo {
+            display: grid;
+            grid-template-columns: 160px 1fr;
+            grid-template-rows: auto 1fr;
+            gap: 0.75rem;
+            min-height: 200px;
+        }
+
+        .demo-header {
+            grid-column: 1 / -1;
+            background: #0f172a;
+            border-radius: 8px;
+            padding: 0.65rem 1rem;
+            display: flex;                  /* Flexbox di dalam Grid */
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .demo-header .logo { font-weight: 700; color: white; font-size: 0.875rem; }
+        .demo-header .nav  { display: flex; gap: 1rem; }
+        .demo-header .nav a { color: #94a3b8; font-size: 0.775rem; text-decoration: none; }
+
+        .demo-sidebar {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 0.85rem;
+            display: flex;                  /* Flexbox di dalam Grid */
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .demo-sidebar a {
+            text-decoration: none;
+            color: #475569;
+            font-size: 0.8rem;
+            padding: 0.35rem 0.5rem;
+            border-radius: 5px;
+            transition: background 0.12s;
+        }
+
+        .demo-sidebar a:hover { background: #e2e8f0; }
+        .demo-sidebar a.aktif { background: #dbeafe; color: #1d4ed8; font-weight: 500; }
+
+        .demo-main {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1rem;
+            display: flex;                  /* Flexbox di dalam Grid */
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .demo-main p { margin: 0; font-size: 0.8rem; }
+
+        /* Tabel perbandingan */
+        table { width: 100%; border-collapse: collapse; font-size: 0.825rem; }
+        th {
+            background: #f1f5f9;
+            padding: 0.6rem 0.85rem;
+            text-align: left;
+            font-weight: 600;
+            color: #0f172a;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        td { padding: 0.6rem 0.85rem; border-bottom: 1px solid #f1f5f9; color: #475569; vertical-align: top; }
+        td:first-child { font-weight: 500; color: #0f172a; white-space: nowrap; }
+        tbody tr:last-child td { border-bottom: none; }
+        .tag-flex { color: #1d4ed8; font-weight: 600; }
+        .tag-grid { color: #15803d; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+    <h1>Flexbox vs Grid: Kapan Pakai Mana</h1>
+
+    <h2>Flexbox — satu dimensi, mengikuti konten</h2>
+    <div class="demo">
+        <p>Enam item dengan panjang berbeda-beda. Flexbox menyusunnya dalam baris dan membungkus ke baris baru saat tidak muat. Kolom di baris berbeda tidak harus sejajar.</p>
+        <div class="flex-demo">
+            <div class="flex-item">Dashboard</div>
+            <div class="flex-item panjang">Manajemen Proyek</div>
+            <div class="flex-item">Tim</div>
+            <div class="flex-item xl">Laporan & Analitik</div>
+            <div class="flex-item">Tugas</div>
+            <div class="flex-item panjang">Integrasi Tools</div>
+        </div>
+    </div>
+
+    <h2>Grid — dua dimensi, kolom semua baris sejajar</h2>
+    <div class="demo">
+        <p>Enam item yang sama dalam grid tiga kolom. Perhatikan semua kolom sejajar di kedua baris — karena kolom didefinisikan sekali di container dan berlaku untuk semua baris.</p>
+        <div class="grid-demo">
+            <div class="grid-item">Dashboard</div>
+            <div class="grid-item">Manajemen Proyek</div>
+            <div class="grid-item">Tim</div>
+            <div class="grid-item">Laporan & Analitik</div>
+            <div class="grid-item">Tugas</div>
+            <div class="grid-item">Integrasi Tools</div>
+        </div>
+    </div>
+
+    <h2>Kombinasi — Grid untuk struktur, Flexbox untuk komponen</h2>
+    <div class="demo">
+        <p>Layout halaman ini menggunakan Grid (sidebar + main). Header, sidebar, dan konten masing-masing menggunakan Flexbox untuk mengatur konten internalnya.</p>
+        <div class="layout-demo">
+            <header class="demo-header">
+                <span class="logo">Solvr</span>
+                <nav class="nav">
+                    <a href="#">Beranda</a>
+                    <a href="#">Proyek</a>
+                    <a href="#">Tim</a>
+                </nav>
+            </header>
+            <aside class="demo-sidebar">
+                <a href="#" class="aktif">Dashboard</a>
+                <a href="#">Proyek</a>
+                <a href="#">Tugas</a>
+                <a href="#">Laporan</a>
+            </aside>
+            <main class="demo-main">
+                <p style="font-weight:600;color:#0f172a;">Selamat datang kembali 👋</p>
+                <p>Konten utama di sini menggunakan Flexbox secara internal, tapi posisinya di halaman ditentukan oleh Grid.</p>
+            </main>
+        </div>
+    </div>
+
+    <h2>Panduan cepat memilih</h2>
+    <div class="demo" style="padding:0;overflow:hidden;">
+        <table>
+            <thead>
+                <tr>
+                    <th>Situasi</th>
+                    <th>Pilihan</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Tombol dengan ikon dan teks</td><td><span class="tag-flex">Flexbox</span></td></tr>
+                <tr><td>Navbar dengan logo kiri, menu kanan</td><td><span class="tag-flex">Flexbox</span></td></tr>
+                <tr><td>Baris tag/badge yang bisa wrap</td><td><span class="tag-flex">Flexbox</span></td></tr>
+                <tr><td>Kartu dengan footer selalu di bawah</td><td><span class="tag-flex">Flexbox</span></td></tr>
+                <tr><td>Layout halaman: header + sidebar + main</td><td><span class="tag-grid">Grid</span></td></tr>
+                <tr><td>Galeri foto dengan baris dan kolom sejajar</td><td><span class="tag-grid">Grid</span></td></tr>
+                <tr><td>Form dengan label kiri, input kanan di setiap baris</td><td><span class="tag-grid">Grid</span></td></tr>
+                <tr><td>Dashboard dengan widget di posisi spesifik</td><td><span class="tag-grid">Grid</span></td></tr>
+                <tr><td>Section halaman yang kompleks</td><td><span class="tag-grid">Grid luar</span> + <span class="tag-flex">Flexbox dalam</span></td></tr>
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>
